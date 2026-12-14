@@ -6,8 +6,14 @@
   <meta name="theme-color" content="#25384A">
   <meta name="description" content="بوابة الامتحان الكتابي — رياض الصالحين حفظاً وفهماً">
   <title>رياض الصالحين حفظاً وفهماً | الامتحان الكتابي</title>
-  <meta property="og:description" content="(بوابة الامتحان الالكتروني — رياض الصالحين (حفظاً وفهماً">
-  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="رياض الصالحين حفظاً وفهماً | الامتحان الكتابي">
+  <meta property="og:description" content="بوابة الامتحان الالكتروني — رياض الصالحين (حفظاً وفهماً)">
+  <meta property="og:url" content="https://riyad-exam.github.io/hadith/">
+  <meta property="og:image" content="https://riyad-exam.github.io/hadith/logo.png">
+  <meta property="og:image:alt" content="شعار رياض الصالحين حفظاً وفهماً">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -230,6 +236,7 @@
 <body>
   <iframe
     id="mainIframe"
+    src=""
     title="تطبيق الامتحان الكتابي — رياض الصالحين حفظاً وفهماً"
     allow="fullscreen; clipboard-write"
     allowfullscreen
@@ -256,11 +263,11 @@
     <div class="fallback-card">
       <div class="fallback-icon" aria-hidden="true">!</div>
       <h2>تعذر فتح الامتحان</h2>
-      <p>لم نتمكن من تحميل التطبيق داخل هذه الصفحة. تحققي من اتصال الإنترنت، أو افتحي الامتحان مباشرة.</p>
-      <div class="actions">
+      <p>لم نتمكن من تحميل التطبيق داخل هذه الصفحة. تحققي من اتصال الإنترنت.</p>
+      <!-- <div class="actions">
         <button class="action-button" id="retryButton" type="button">إعادة المحاولة</button>
         <a class="action-link" id="directLink" href="#" target="_blank" rel="noopener">فتح الامتحان مباشرة</a>
-      </div>
+      </div> -->
       <div class="footer-note">رياض الصالحين حفظاً وفهماً</div>
     </div>
   </div>
@@ -276,12 +283,12 @@
       const iframe = document.getElementById('mainIframe');
       const loadingScreen = document.getElementById('loadingScreen');
       const fallbackScreen = document.getElementById('fallbackScreen');
-      const retryButton = document.getElementById('retryButton');
-      const directLink = document.getElementById('directLink');
+      // const retryButton = document.getElementById('retryButton');
+      // const directLink = document.getElementById('directLink');
 
       let loadTimer = null;
 
-      directLink.href = GAS_DEPLOY_URL;
+      // directLink.href = GAS_DEPLOY_URL;
 
       function startLoading() {
         window.clearTimeout(loadTimer);
@@ -304,7 +311,7 @@
         iframe.classList.add('is-ready');
       });
 
-      retryButton.addEventListener('click', startLoading);
+      // retryButton.addEventListener('click', startLoading);
       startLoading();
     })();
   </script>
