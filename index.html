@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#25384A">
+  <meta name="description" content="بوابة الامتحان الكتابي — رياض الصالحين حفظاً وفهماً">
+  <title>رياض الصالحين حفظاً وفهماً | الامتحان الكتابي</title>
+  <meta property="og:description" content="(بوابة الامتحان الالكتروني — رياض الصالحين (حفظاً وفهماً">
+  <link rel="icon" type="image/png" href="/logo.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --ink: #25384A;
+      --slate: #49677D;
+      --copper: #B77A4D;
+      --copper-light: #DDBA95;
+      --paper: #F4F5F6;
+      --white: #FFFFFF;
+      --muted: #71808C;
+      --line: #E5E9EC;
+      --success: #247A59;
+      --shadow: 0 18px 55px rgba(37, 56, 74, .12);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(183, 122, 77, .09), transparent 22rem),
+        linear-gradient(180deg, #EDF0F2 0%, #F7F8F9 50%, #F2F4F5 100%);
+      font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #mainIframe {
+      display: block;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      border: 0;
+      background: var(--paper);
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+
+    #mainIframe.is-ready { opacity: 1; }
+
+    .loading-screen,
+    .fallback-screen {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: rgba(244, 245, 246, .96);
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+
+    .loading-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loading-card,
+    .fallback-card {
+      width: min(100%, 390px);
+      padding: 34px 26px 30px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 17px;
+      color: var(--copper);
+      border: 1px solid rgba(183, 122, 77, .28);
+      border-radius: 21px;
+      background: linear-gradient(145deg, #FBF7F2, #F2E5D8);
+    }
+
+    .brand-mark svg { width: 35px; height: 35px; }
+
+    .brand-name {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(21px, 5vw, 25px);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .brand-subtitle {
+      margin: 5px 0 0;
+      color: var(--slate);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .loader {
+      width: 38px;
+      height: 38px;
+      margin: 27px auto 12px;
+      border: 3px solid #E8ECEF;
+      border-top-color: var(--copper);
+      border-left-color: var(--slate);
+      border-radius: 50%;
+      animation: spin .85s linear infinite;
+    }
+
+    .loading-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .fallback-screen[hidden] { display: none; }
+
+    .fallback-card { padding-top: 29px; }
+
+    .fallback-icon {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      color: var(--copper);
+      border-radius: 17px;
+      background: #F8F0E9;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .fallback-card h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .fallback-card p {
+      margin: 10px 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 49px;
+      padding: 0 18px;
+      color: #fff;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(120deg, var(--ink), var(--slate));
+      box-shadow: 0 8px 18px rgba(37, 56, 74, .16);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .action-link {
+      display: inline-flex;
+      justify-content: center;
+      padding: 8px;
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      color: #9AA4AB;
+      font-size: 11px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 480px) {
+      .loading-card, .fallback-card { padding-right: 21px; padding-left: 21px; }
+      .brand-mark { width: 62px; height: 62px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    id="mainIframe"
+    title="تطبيق الامتحان الكتابي — رياض الصالحين حفظاً وفهماً"
+    allow="fullscreen; clipboard-write"
+    allowfullscreen
+  ></iframe>
+
+  <div class="loading-screen" id="loadingScreen" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 13.5C18.8 9.8 12.8 9.2 7 11.2V34.4C13 32.5 18.9 33.2 24 37" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 13.5C29.2 9.8 35.2 9.2 41 11.2V34.4C35 32.5 29.1 33.2 24 37" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 14V37" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="brand-name">رياض الصالحين حفظاً وفهماً</h1>
+      <p class="brand-subtitle">الامتحان الكتابي</p>
+      <div class="loader" aria-hidden="true"></div>
+      <p class="loading-text">يجري فتح بوابة الامتحان...</p>
+      <p class="footer-note">يرجى عدم إغلاق الصفحة</p>
+    </div>
+  </div>
+
+  <div class="fallback-screen" id="fallbackScreen" hidden>
+    <div class="fallback-card">
+      <div class="fallback-icon" aria-hidden="true">!</div>
+      <h2>تعذر فتح الامتحان</h2>
+      <p>لم نتمكن من تحميل التطبيق داخل هذه الصفحة. تحققي من اتصال الإنترنت، أو افتحي الامتحان مباشرة.</p>
+      <div class="actions">
+        <button class="action-button" id="retryButton" type="button">إعادة المحاولة</button>
+        <a class="action-link" id="directLink" href="#" target="_blank" rel="noopener">فتح الامتحان مباشرة</a>
+      </div>
+      <div class="footer-note">رياض الصالحين حفظاً وفهماً</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // رابط نشر تطبيق Google Apps Script — يجب أن يكون رابط /exec المنشور.
+      const GAS_DEPLOY_URL = 'https://script.google.com/macros/s/AKfycbxRJP7FkstI5VIuGI9J6t4VJRtI6rdZ77Ua9G5hq37ju8WfgQS8FxbBn0bBh5mx3dNl/exec';
+      const LOAD_TIMEOUT_MS = 20000;
+
+      const iframe = document.getElementById('mainIframe');
+      const loadingScreen = document.getElementById('loadingScreen');
+      const fallbackScreen = document.getElementById('fallbackScreen');
+      const retryButton = document.getElementById('retryButton');
+      const directLink = document.getElementById('directLink');
+
+      let loadTimer = null;
+
+      directLink.href = GAS_DEPLOY_URL;
+
+      function startLoading() {
+        window.clearTimeout(loadTimer);
+        fallbackScreen.hidden = true;
+        loadingScreen.classList.remove('is-hidden');
+        iframe.classList.remove('is-ready');
+
+        loadTimer = window.setTimeout(function () {
+          fallbackScreen.hidden = false;
+          loadingScreen.classList.add('is-hidden');
+        }, LOAD_TIMEOUT_MS);
+
+        iframe.src = GAS_DEPLOY_URL;
+      }
+
+      iframe.addEventListener('load', function () {
+        window.clearTimeout(loadTimer);
+        loadingScreen.classList.add('is-hidden');
+        fallbackScreen.hidden = true;
+        iframe.classList.add('is-ready');
+      });
+
+      retryButton.addEventListener('click', startLoading);
+      startLoading();
+    })();
+  </script>
+</body>
+</html>
