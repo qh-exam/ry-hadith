@@ -264,10 +264,10 @@
       <div class="fallback-icon" aria-hidden="true">!</div>
       <h2>تعذر فتح الامتحان</h2>
       <p>لم نتمكن من تحميل التطبيق داخل هذه الصفحة. تحققي من اتصال الإنترنت.</p>
-      <!-- <div class="actions">
+      <div class="actions">
         <button class="action-button" id="retryButton" type="button">إعادة المحاولة</button>
-        <a class="action-link" id="directLink" href="#" target="_blank" rel="noopener">فتح الامتحان مباشرة</a>
-      </div> -->
+        <!-- <a class="action-link" id="directLink" href="#" target="_blank" rel="noopener">فتح الامتحان مباشرة</a> -->
+      </div>
       <div class="footer-note">رياض الصالحين حفظاً وفهماً</div>
     </div>
   </div>
@@ -283,7 +283,7 @@
       const iframe = document.getElementById('mainIframe');
       const loadingScreen = document.getElementById('loadingScreen');
       const fallbackScreen = document.getElementById('fallbackScreen');
-      // const retryButton = document.getElementById('retryButton');
+      const retryButton = document.getElementById('retryButton');
       // const directLink = document.getElementById('directLink');
 
       let loadTimer = null;
@@ -311,7 +311,7 @@
         iframe.classList.add('is-ready');
       });
 
-      // retryButton.addEventListener('click', startLoading);
+      retryButton.addEventListener('click', startLoading);
       startLoading();
     })();
   </script>
