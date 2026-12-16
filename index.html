@@ -276,42 +276,54 @@
   <script>
     (function () {
       'use strict';
-
+    
       // رابط نشر تطبيق Google Apps Script — يجب أن يكون رابط /exec المنشور.
       const GAS_DEPLOY_URL = 'https://script.google.com/macros/s/AKfycbxRJP7FkstI5VIuGI9J6t4VJRtI6rdZ77Ua9G5hq37ju8WfgQS8FxbBn0bBh5mx3dNl/exec';
       const LOAD_TIMEOUT_MS = 20000;
-
+    
       const iframe = document.getElementById('mainIframe');
       const loadingScreen = document.getElementById('loadingScreen');
       const fallbackScreen = document.getElementById('fallbackScreen');
       const retryButton = document.getElementById('retryButton');
-      // const directLink = document.getElementById('directLink');
-
+    
       let loadTimer = null;
-
-      // directLink.href = GAS_DEPLOY_URL;
-
+    
+      function getIframeSrc() {
+        const fullUrl = window.location.href;
+        let param = '';
+    
+        if (fullUrl.includes('?pa=admin-portal')) {
+          param = 'page=admin';
+        }
+    
+        if (param) {
+          return GAS_DEPLOY_URL + '?' + param;
+        }
+    
+        return GAS_DEPLOY_URL;
+      }
+    
       function startLoading() {
         window.clearTimeout(loadTimer);
         fallbackScreen.hidden = true;
         loadingScreen.classList.remove('is-hidden');
         iframe.classList.remove('is-ready');
-
+    
         loadTimer = window.setTimeout(function () {
           fallbackScreen.hidden = false;
           loadingScreen.classList.add('is-hidden');
         }, LOAD_TIMEOUT_MS);
-
-        iframe.src = GAS_DEPLOY_URL;
+    
+        iframe.src = getIframeSrc();
       }
-
+    
       iframe.addEventListener('load', function () {
         window.clearTimeout(loadTimer);
         loadingScreen.classList.add('is-hidden');
         fallbackScreen.hidden = true;
         iframe.classList.add('is-ready');
       });
-
+    
       retryButton.addEventListener('click', startLoading);
       startLoading();
     })();
